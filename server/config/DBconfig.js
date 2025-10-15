@@ -1,8 +1,11 @@
 import pg from "pg";
+import dotenv from "dotenv";
+
+dotenv.config();
 const { Pool } = pg;
 
 const pool = new Pool({
-  connectionString: "postgres://postgres:Sahil%402004@localhost:5432/postgres",
+  connectionString: process.env.DATABASE_URL,
 });
 
 pool.on("connect", () => {
